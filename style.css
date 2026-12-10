@@ -1,0 +1,227 @@
+/* Кольорова палітра */
+:root {
+    --audi-red: #bb0a30;
+    --audi-red-hover: #940725;
+    --bg-main: #0e0e10;
+    --bg-card: #18181c;
+    --text-main: #f4f4f6;
+    --text-muted: #9e9ea7;
+    --border-color: #2b2b31;
+}
+
+body.light-theme {
+    --bg-main: #f3f5f8;
+    --bg-card: #ffffff;
+    --text-main: #161618;
+    --text-muted: #585860;
+    --border-color: #dcdce2;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    scroll-behavior: smooth;
+}
+
+/* Навігація */
+.navbar-custom {
+    background-color: rgba(14, 14, 16, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #28282e;
+}
+
+.tracking-wide {
+    letter-spacing: 1.5px;
+}
+
+/* Головний банер (Flexbox) */
+.hero-section {
+    background: radial-gradient(circle at top right, #261217 0%, #0e0e10 60%);
+    color: #ffffff;
+    padding: 75px 0;
+    border-bottom: 3px solid var(--audi-red);
+}
+
+.hero-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1 1 420px;
+    animation: fadeUp 0.8s ease;
+}
+
+.hero-image {
+    flex: 1 1 440px;
+    animation: fadeUp 1s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    border: 1px solid #333;
+}
+
+.audi-tag {
+    display: inline-block;
+    color: var(--audi-red);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Заголовки секцій */
+.section-title {
+    font-weight: 800;
+    position: relative;
+    padding-left: 14px;
+    border-left: 4px solid var(--audi-red);
+}
+
+/* Блок історії */
+.glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 26px;
+    line-height: 1.65;
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.year-pill {
+    background-color: var(--audi-red);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    min-width: 82px;
+    text-align: center;
+}
+
+/* Сітка 9 моделей (CSS Grid) */
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 26px;
+}
+
+.car-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--audi-red);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.car-img-box {
+    height: 205px;
+    overflow: hidden;
+    background-color: #09090b;
+}
+
+.car-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.car-card:hover .car-img-box img {
+    transform: scale(1.06);
+}
+
+.car-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.category-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.car-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.power-tag {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--audi-red);
+}
+
+.muted-text {
+    color: var(--text-muted);
+}
+
+/* Кнопки фільтра */
+.filter-btn {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    padding: 7px 16px;
+    border-radius: 20px;
+    margin: 3px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: var(--audi-red);
+    color: #ffffff;
+    border-color: var(--audi-red);
+}
+
+/* Фірмова кнопка Audi */
+.btn-audi {
+    background-color: var(--audi-red);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.btn-audi:hover {
+    background-color: var(--audi-red-hover);
+    color: #ffffff;
+}
